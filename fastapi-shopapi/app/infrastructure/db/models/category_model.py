@@ -1,12 +1,14 @@
-
 from datetime import datetime
-from decimal import Decimal
+from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, String, func
+from sqlalchemy import DateTime, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.db.database import Base
-from app.infrastructure.db.models.product_model import ProductModel
+
+if TYPE_CHECKING:
+    from app.infrastructure.db.models.product_model import ProductModel
+
 
 class CategoryModel(Base):
     __tablename__ = "categories"

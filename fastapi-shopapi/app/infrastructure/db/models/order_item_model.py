@@ -1,13 +1,15 @@
-
-from datetime import datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, String, func
+from sqlalchemy import ForeignKey, Numeric
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.infrastructure.db.database import Base
-from app.infrastructure.db.models.product_model import ProductModel
-from app.infrastructure.db.models.order_model import OrderModel
+
+if TYPE_CHECKING:
+    from app.infrastructure.db.models.order_model import OrderModel
+    from app.infrastructure.db.models.product_model import ProductModel
+
 
 class OrderItemModel(Base):
     __tablename__ = "order_items"
